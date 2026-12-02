@@ -97,6 +97,18 @@ case "$modus" in
     # sagt dem Projektleiter, dass das Team fehlt.
     exit 0
     ;;
+  angriff)
+    if [ -f "$plugin/scripts/angriff-sperre.sh" ]; then
+      printf '%s' "$eingabe" | CLAUDE_PROJECT_DIR="$projekt" bash "$plugin/scripts/angriff-sperre.sh"
+      exit $?
+    fi
+    # Dev-Team nicht geladen: Läuft gerade ein Angriff, lieber jeden Shell-Befehl sperren als ungeprüft angreifen.
+    if [ -f "$projekt/.dev-team/angriff-laeuft" ] && [[ "$eingabe" == *'"tool_name"'*'"Bash"'* && "$eingabe" != *angriff-laeuft* ]]; then
+      echo "⛔ Angriffs-Sperre: Das Dev-Team ist in dieser Sitzung nicht geladen, die Scope-Prüfung fehlt. Während eines Angriffs (.dev-team/angriff-laeuft) sind Shell-Befehle deshalb gesperrt. Angriff beenden: rm .dev-team/angriff-laeuft" >&2
+      exit 2
+    fi
+    exit 0
+    ;;
   fertig)
     [ -d "$plugin" ] || exit 0
     printf '%s' "$eingabe" | CLAUDE_PROJECT_DIR="$projekt" bash "$plugin/scripts/fertig-pruefung.sh"
