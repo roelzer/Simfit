@@ -22,5 +22,6 @@
     "kontext_grenze": "optional: Kontextgröße in Tokens, bei der der Projektleiter die Übergabe schreibt (Kontext-Wächter: Hinweis ab 70 %, Übergabe ab 85 %). Standard: \"autoCompactWindow\" aus .claude/settings.json (400000), höchstens 95 % des Modellfensters. Nur niedriger setzen als autoCompactWindow, sonst fasst Claude Code vor der Übergabe zusammen.",
     "kontext_grenze_agent": "optional: Kontextgröße in Tokens, bei der ein Agent sauber abschließt (BLOCKIERT „Kontext voll“). Standard 200000, höchstens 80 % des Modellfensters.",
     "besetzung": "solo (Standard: Eigenbedarf, interne Werkzeuge), kunde (Kundenprojekte: verdeckte Abnahmetests, Prüfung je Meilenstein, Übergabe) oder voll (hohes Risiko: Agenten je Paket, alle Prüfer). Der Projektleiter darf hochstufen und sagt es."
-  }
+  },
+  "plugin_version": "3.30.0"
 }

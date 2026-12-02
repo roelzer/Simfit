@@ -29,7 +29,7 @@ Sport und Gesundheit: Trainingssteuerung (Belastung, Erholung, HRV, Pulszonen), 
 - `docs/STATUS.md` – Stand beim eigenständigen Bauen
 - `docs/OFFENE_FRAGEN.md` – Fragen an Simon und „Nur Simon“-Liste
 - `docs/ENTSCHEIDUNGEN.md` – Entscheidungen des Projektleiters
-- `.claude/freigaben.md` – Freigaben: technische trägt der Projektleiter nach Kritiker-Prüfung ein, fachliche nur Simon
+- `.claude/freigaben.md` – Freigaben: technische trägt der Projektleiter nach Kritiker-Prüfung ein, fachliche nach Simons Ja im Chat (Simon tippt keine Zeilen)
 
 ## Entscheidungslog
 Format: `Datum – Entscheidung – Grund`
