@@ -13,8 +13,9 @@ projekt="${CLAUDE_PROJECT_DIR:-$PWD}"
 # Nur wenn es installiert UND nicht abgeschaltet ist (in den Einstellungen "dev-team@roelz-plugins": true).
 # Läuft vor jedem Werkzeugaufruf: deshalb nur Bash-Bordmittel, keine zusätzlichen Prozesse (grep, cat).
 lies() { local x=""; [ -f "$1" ] && { IFS= read -r -d '' x < "$1" || true; }; printf -v "$2" '%s' "$x"; }
+# Auch als Plugin aus dem claude.ai-Konto (Kennung dev-team@synced) – dann ebenfalls nichts kopieren, sonst gäbe es alles doppelt.
 lies "$HOME/.claude/plugins/installed_plugins.json" _installiert
-if [[ "$_installiert" == *dev-team@roelz-plugins* ]]; then
+if [[ "$_installiert" == *dev-team@roelz-plugins* || "$_installiert" == *'"dev-team@synced'* ]] || compgen -G "$HOME/.claude/plugins/synced/*/dev-team" >/dev/null; then
   lies "$HOME/.claude/settings.json" _s1; lies "$projekt/.claude/settings.local.json" _s2
   aus_re='"dev-team@roelz-plugins"[[:space:]]*:[[:space:]]*false'
   if ! [[ "$_s1" =~ $aus_re ]] && ! [[ "$_s2" =~ $aus_re ]]; then
@@ -82,6 +83,7 @@ case "$modus" in
     else
       echo "Dev-Team-Stand festgenagelt auf: $ref"
     fi
+    echo "Hinweis Cloud-Sitzung: Das Dev-Team läuft über den Rückfallweg (Kopien aus dem Startskript). Zuverlässiger, auch in Sitzungen mit mehreren Repos und in Projekt-Threads: Plugin im claude.ai-Konto einschalten oder Setup-Skript der Umgebung ($plugin/vorlagen/cloud-setup.sh), siehe $plugin/wissen/cloud-laden.md."
     echo "Hinweis Cloud-Sitzung: Die Dev-Team-Befehle heißen hier mit Bindestrich, z. B. /dev-team-auftrag statt /dev-team:auftrag; die Agenten ohne Präfix, z. B. kritiker statt dev-team:kritiker. Für Aufgaben der Stufe Normal/Groß den Skill dev-team-auftrag verwenden."
     ;;
   agent)
