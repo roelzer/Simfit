@@ -10,7 +10,8 @@
   "enabledPlugins": {
     "dev-team@roelz-plugins": true,
     "tool-scout@roelz-plugins": true,
-    "dev-team-tafel@roelz-plugins": true
+    "dev-team-tafel@roelz-plugins": true,
+    "recherche@roelz-plugins": true
   },
   "disableAllHooks": false,
   "worktree": {
@@ -50,7 +51,8 @@
       "PowerShell(git push *:master *)",
       "PowerShell(git push *:refs/heads/main)",
       "PowerShell(git push *:refs/heads/main *)",
-      "PowerShell(git push * +*)"
+      "PowerShell(git push * +*)",
+      "Read(//proc/**/environ)"
     ],
     "allow": [
       "Bash(git status*)",
