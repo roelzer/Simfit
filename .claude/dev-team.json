@@ -23,5 +23,5 @@
     "kontext_grenze_agent": "optional: Kontextgröße in Tokens, bei der ein Agent sauber abschließt (BLOCKIERT „Kontext voll“). Standard 200000, höchstens 80 % des Modellfensters.",
     "besetzung": "solo (Standard: Eigenbedarf, interne Werkzeuge), kunde (Kundenprojekte: verdeckte Abnahmetests, Prüfung je Meilenstein, Übergabe) oder voll (hohes Risiko: Agenten je Paket, alle Prüfer). Der Projektleiter darf hochstufen und sagt es."
   },
-  "plugin_version": "3.69.1"
+  "plugin_version": "3.76.2"
 }
